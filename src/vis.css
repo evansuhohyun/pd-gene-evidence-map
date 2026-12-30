@@ -1,0 +1,47 @@
+/* 회로와 걸음 모형 */
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tool{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.tool button{min-height:44px;padding:6px 14px;border:1px solid var(--line2);border-radius:99px;background:none}.tool button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.tool label{margin:0;display:flex;align-items:center;gap:10px}.tool select{width:auto;min-width:150px;margin:0;min-height:44px;padding:6px 10px}
+.st{position:relative;background:var(--soft);border-radius:10px;overflow:hidden}.st canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}.st canvas:active{cursor:grabbing}.st canvas:focus-visible{outline-offset:-3px}
+.st.no3d::after{content:"이 기기에서는 3D를 표시할 수 없다. 아래의 글과 지도로 볼 수 있다.";position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center}
+.vw{position:absolute;z-index:2;top:10px;left:10px;display:flex;gap:6px}.vw button{min-height:40px;padding:4px 12px;border:1px solid var(--line2);border-radius:99px;background:var(--bg);font-size:14px}
+.br{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:28px;align-items:start}#stage{height:min(64vh,560px);min-height:420px}
+#leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#leads line{stroke:var(--line2);stroke-width:1}
+#tags span,#wtags span{position:absolute;top:0;left:0;white-space:nowrap;pointer-events:none;line-height:1.25;font-size:14px;font-weight:600;text-shadow:0 0 3px var(--soft),0 0 3px var(--soft),0 0 5px var(--soft)}#tags .eye{color:var(--eye)}#tags .gait{color:var(--gait)}#tags .da{color:var(--plum)}#tags .off{opacity:.28}
+#rsay h3{font-size:30px;line-height:1.15;margin-bottom:4px}.rt{border-top:1px solid var(--line);padding:12px 0}.rt h4{margin:0 0 6px;font-size:15px}.rt.eye h4{color:var(--eye)}.rt.gait h4{color:var(--gait)}
+.rt ol{margin:0 0 8px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 0;font-size:15px;font-weight:600}.rt li:not(:last-child)::after{content:"";display:inline-block;margin:0 8px 1px 7px;border:5px solid transparent;border-left:7px solid currentColor;border-right:0;opacity:.55}
+#rsay>.small{margin-bottom:12px}#rgo{display:flex;gap:8px;flex-wrap:wrap}
+.mwrap{margin-top:10px;overflow-x:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}.mwrap.wide{margin-inline:calc(-1*max(0px,min((100vw - 1240px)/2 - 28px,360px)))}
+#mnote{min-height:92px;padding-top:14px;max-width:60em}
+.master{font-family:var(--font);display:block;width:100%;height:auto;min-width:1700px}
+.master text{fill:var(--ink)}.master .hh{font-size:24px;font-weight:600}.master .hl{stroke:var(--ink);stroke-width:1.5}
+.master .gb{fill:var(--bg);stroke:var(--line2);stroke-width:1.3}.master .gt{font-size:20px;font-weight:600}
+.master .gene{cursor:pointer}.master .gene text{font-size:19px}.master .gene .c{fill:var(--card);stroke:var(--line2);stroke-width:1.3}
+.master .tP .c{fill:var(--ink);stroke:var(--ink)}.master .tP text{fill:var(--bg);font-weight:600}
+.master .tR .c{stroke:var(--ink);stroke-width:3.5}.master .tR text{font-weight:600}.master .tX .c{stroke:var(--ink2);stroke-width:1.8}.master .tD .c{stroke-dasharray:5 4;stroke:var(--ink2)}.master .tO .c{fill:var(--line);stroke:none}
+.master .ev{stroke-width:2}.master .ev.eye{stroke:var(--eye)}.master .ev.gait{stroke:var(--gait)}.master .ev>*{fill:var(--card)}.master .ev.eye.eA>*,.master .ev.eye .h{fill:var(--eye)}.master .ev.gait.eA>*,.master .ev.gait .h{fill:var(--gait)}
+.master .ev.eN{stroke:var(--line2);fill:none}.master .tP .ev:not(.eN)>*:first-child{stroke:var(--card)}
+.master .nd rect{fill:var(--card);stroke:var(--line2);stroke-width:1.6}.master .nd[role]{cursor:pointer}.master .nd text{text-anchor:middle}.master .nd .t{font-size:21px;font-weight:600}.master .nd .s{font-size:18px;fill:var(--ink2)}
+.master .nd.eye rect{stroke:var(--eye);stroke-width:2}.master .nd.gait rect{stroke:var(--gait);stroke-width:2}.master .nd.da rect{stroke:var(--plum);fill:var(--plum-bg);stroke-width:2}
+.master .fz.eye{fill:var(--eye-bg)}.master .fz.gait{fill:var(--gait-bg)}.master .fl{font-size:21px;font-weight:600}.master .fl.eye{fill:var(--eye)}.master .fl.gait{fill:var(--gait)}
+.master .edge path{fill:none}.master .halo{stroke:var(--bg);stroke-width:9}.master .ln{stroke:var(--ink2);stroke-width:2.6;stroke-linejoin:round}.master .eye .ln{stroke:var(--eye)}.master .gait .ln{stroke:var(--gait)}.master .da .ln{stroke:var(--plum)}
+.master .gC .ln{stroke-width:3.6}.master .gA .ln{stroke-dasharray:13 5}.master .gM .ln{stroke-dasharray:5 5}.master .gH .ln{stroke-dasharray:.1 7;stroke-linecap:round;stroke-width:3.6}
+.master .mk path{fill:var(--ink2)}.master .mk.eye path{fill:var(--eye)}.master .mk.gait path{fill:var(--gait)}.master .mk.da path{fill:var(--plum)}
+.master .pw{cursor:pointer}.master .pw rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.master .pw text{text-anchor:middle;font-size:18px;font-weight:600}
+.master .pw:hover rect,.master .pw.on rect{fill:var(--ink)}.master .pw:hover text,.master .pw.on text{fill:var(--bg)}
+.master .lg{font-size:18px}
+.master [role=button]:focus{outline:none}.master [role=button]:focus-visible>rect{stroke:var(--ink);stroke-width:5}
+.master .gene.on .c,.master .nd.on rect{stroke:var(--ink);stroke-width:4;stroke-dasharray:none}.master .tP.on .c{stroke:var(--plum)}
+.master.pick .edge[data-e]:not(.hit),.master.pick .nd:not(.hit):not(.on),.master.pick .mg:not(.hit)>.gb,.master.pick .pw:not(.hit):not(.on){opacity:.18}
+.master .gene.dim,.master.pick .gene.far{opacity:.3}
+.master .nd.nodata rect{stroke-dasharray:4 5;fill:none}
+
+
+.master .om rect{fill:var(--plum-bg);stroke:var(--plum);stroke-width:1.5}.master .om[role]{cursor:pointer}.master .om text{text-anchor:middle;font-size:18px;font-weight:600}.master .om:hover rect,.master .om.on rect{stroke-width:3.5}
+.master{--font:inherit;min-width:1500px}.master .edge[data-e],.master .nd{transition:opacity .25s}
+#wstage{height:min(60vh,520px);min-height:340px}#wtags .m{font-size:13px;color:var(--ink2);font-weight:400}#wtags .h{color:var(--wh)}#wtags .a{color:var(--wa)}#wtags .b{color:var(--wb)}#wtags .g{color:var(--wg)}
+#wsay{margin:16px 0 22px;max-width:52em}.wm{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 32px;margin-bottom:12px}.wm svg{display:block;width:100%;height:auto;margin-top:4px}.wm text{font-size:15px;fill:var(--ink2)}.wm .v{font-weight:700;font-size:17px;fill:var(--ink)}
+.wt{width:auto;min-width:min(560px,100%);margin-bottom:10px}.wt th,.wt td{padding-right:28px;font-variant-numeric:tabular-nums}.wt svg{vertical-align:-3px}
+#wown{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 24px;margin-bottom:14px}#wown[hidden],#wgenes[hidden]{display:none}#wown label{margin:0}#wown input{padding:0;min-height:36px;accent-color:var(--wb);border:0}#wown output{float:right}
+@media(max-width:899px){.br{grid-template-columns:minmax(0,1fr);gap:18px}#stage{height:min(58vh,440px);min-height:380px}.wm{grid-template-columns:1fr 1fr}#wown{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){#tags span{font-size:13px}#wstage{height:330px;min-height:0}.wm{gap:16px}.wm text{font-size:21px}.wm .v{font-size:24px}.wt{font-size:14px}.wt th,.wt td{padding-right:14px}}

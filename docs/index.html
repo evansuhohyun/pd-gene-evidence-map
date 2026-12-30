@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>파킨슨병 유전자 근거 지도</title>
+<meta name="claude:search" content="파킨슨병과 parkinsonism 유전자 54개마다 안구운동과 보행에 대한 사람 근거가 얼마나 있는지 보여 주는 문헌 지도. 유전자를 눌러 결과, 등급, 출처, 원문 확인 수준, 남은 공백을 보고 논문 180편을 검색한다. 유전자를 고르면 3D 뇌 회로와 Master Map에서 눈과 보행으로 이어질 수 있는 길이 차례로 켜지고, 공개 동작 자료로 걷는 3D 인체가 건강 고령, 파킨슨병 ON·OFF, FOG 유무의 걸음을 비교한다. 짙은 보라색 첫 화면에 유전자별 파란 막대와 주황 막대가 있다. Evidence map, gene atlas, basal ganglia circuit, gait simulation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#130e22);--ink:light-dark(#1d1438,#eeeaf8);--ink2:light-dark(#574d73,#b6adcf);--line:light-dark(#d9d3e6,#3b3156);--soft:light-dark(#f3f0f9,#1f1836);
+--deep:#2b1a55;--eye:light-dark(#0b69b7,#74c0ff);--gait:light-dark(#b34a00,#ffab66);--eyeb:light-dark(#e4f0fb,#152c45);--gaitb:light-dark(#fdeee0,#402411);
+--plum:light-dark(#83386f,#e39bd0);--line2:light-dark(#8f86a8,#7d729c);--card:var(--bg);--eye-bg:var(--eyeb);--gait-bg:var(--gaitb);--plum-bg:light-dark(#f7e8f3,#3a2036);--wh:light-dark(#1f7a63,#63cfae);--wa:light-dark(#6a4fc4,#b7a2ff);--wb:light-dark(#b0264e,#ff8aa8);--wg:light-dark(#8a6100,#f2c14e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.band{padding:clamp(32px,5vw,68px) max(16px,calc((100vw - 1240px)/2),4vw)}
+h1,h2,h3,p,ul,dl,dd{margin:0}h1{font-size:clamp(30px,4.4vw,50px);line-height:1.14;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.22;font-weight:700;letter-spacing:-.01em;text-wrap:balance;margin-bottom:12px}h3{font-size:18px;line-height:1.4}
+.lead{max-width:44em;color:var(--ink2);margin-bottom:24px}
+a{color:inherit;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+.small{font-size:14px;color:var(--ink2)}
+/* 첫 화면 */
+.hero{background:var(--deep);color:#fff;--ink2:#cfc4ec;padding-top:28px;--eye:#6fc3ff;--gait:#ffa55c}
+.name{font-weight:600;margin-bottom:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.warn{background:#fff;color:#2b1a55;padding:12px 16px;border-radius:6px;margin:20px 0 26px;font-size:15px}
+.hero .lead{margin:14px 0 0;font-size:17px}
+.sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.sw button{min-height:44px;padding:6px 16px;border:1px solid #8f7fc0;border-radius:99px;background:none}
+.sw button[aria-pressed=true]{background:#fff;color:#2b1a55;border-color:#fff;font-weight:600}
+#key{font-size:14px;color:#cfc4ec;flex:1 1 260px}
+.tier{display:grid;grid-template-columns:172px minmax(0,1fr);gap:8px 20px;padding:12px 0;border-top:1px solid #58449a}
+.tier b{display:block;font-size:15px;line-height:1.35}.tier span.d{font-size:13px;color:#cfc4ec;line-height:1.4;display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}
+.tile{display:block;text-decoration:none;background:#3d2a72;border-radius:5px;padding:7px 8px 8px;font-size:14px;font-weight:600;line-height:1.3;min-height:46px}
+.tile:hover{background:#523b93}.tile.none{background:none;box-shadow:inset 0 0 0 1px #6a57a8;color:#cfc4ec}
+.bar{display:block;height:5px;margin-top:4px;background:#ffffff1f;border-radius:1px}.bar i{display:block;height:100%}
+.bar .e{background:var(--eye)}.bar .g{background:var(--gait)}
+.H{width:100%}.M{width:45%}.N{width:0}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}.figs strong{display:block;font-size:clamp(28px,4vw,44px);line-height:1.1;font-variant-numeric:tabular-nums}.figs span{font-size:14px;color:#cfc4ec;line-height:1.4;display:block}
+/* 메뉴 */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:0 max(8px,calc((100vw - 1240px)/2 - 12px),calc(4vw - 12px))}
+nav a{flex:none;padding:12px;text-decoration:none;font-weight:500;font-size:15px}nav a:hover{text-decoration:underline}
+/* 유전자 */
+.ex{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
+input,select{width:100%;min-height:46px;padding:8px 12px;font-size:16px;border:1px solid var(--ink2);border-radius:6px;background:var(--bg)}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:10px}label input,label select{margin-top:4px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#list{max-height:520px;overflow-y:auto;border-top:1px solid var(--line);margin-top:6px}
+#list button{display:grid;grid-template-columns:1fr 84px;gap:10px;align-items:center;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:5px 10px;font-weight:600}
+#list button:hover{background:var(--soft)}#list button[aria-pressed=true]{background:var(--deep);color:#fff;--eye:#6fc3ff;--gait:#ffa55c}
+#list .bar{margin:3px 0;background:light-dark(#0000001a,#ffffff1f)}#list [aria-pressed=true] .bar{background:#ffffff2b}
+.gh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:6px}.gh h3{font-size:36px;line-height:1.1}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.ev{padding:18px;border-radius:8px}.ev.e{background:var(--eyeb)}.ev.g{background:var(--gaitb)}
+.ev h4,.blk h4{margin:0 0 6px;font-size:15px;font-weight:600}.ev.e h4{color:var(--eye)}.ev.g h4{color:var(--gait)}
+.gr{display:block;font-size:22px;font-weight:700;line-height:1.3}.how{font-size:14px;margin-bottom:10px;display:block}
+.src{list-style:none;padding:0;margin-top:12px;font-size:14px;line-height:1.5}.src li{padding:5px 0;border-top:1px solid light-dark(#0002,#fff3)}
+.lv{white-space:nowrap;font-size:13px;color:var(--ink2)}.lv.auto,.lv.abs{color:light-dark(#a3123f,#ff9bb8);font-weight:600}
+.blk{padding:14px 0;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.need{background:var(--deep);color:#fff;border-radius:8px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:8px 0 14px}.need h4{margin:0 0 4px;font-size:15px}.need p{font-size:15px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
+#gd:focus{outline:none}
+/* 연결 */
+.soft{background:var(--soft)}
+.chain{padding:16px 0;border-top:1px solid var(--line)}.chain h3{margin-bottom:10px}
+.row{display:flex;align-items:stretch}.nd{flex:1 1 0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;place-items:center;text-align:center;font-weight:600;font-size:15px;line-height:1.35}
+.lk{flex:0 0 116px;border:0;background:none;padding:4px 6px;font-size:13px;line-height:1.3;display:grid;align-content:center;gap:4px;text-align:center;min-height:64px}
+.lk i{display:block;border-top:4px solid var(--ink);position:relative}.lk i::after{content:"";position:absolute;right:-2px;top:-9px;border:7px solid transparent;border-left-color:var(--ink);border-right:0}
+.lk.gH i{border-top-style:dashed}.lk.gM i,.lk.gY i{border-top-style:dotted}.lk:hover span,.lk[aria-pressed=true] span{text-decoration:underline;font-weight:700}
+#lkd{background:var(--bg);border-radius:8px;padding:18px 20px;margin-top:14px;max-width:none}#lkd p{max-width:52em}
+.all details{border-top:1px solid var(--line)}.all .in{padding:0 0 16px;max-width:52em}.all summary{font-weight:500}.all summary b{margin-right:10px;font-variant-numeric:tabular-nums}.all summary em{font-style:normal;color:var(--ink2);font-size:14px;margin-left:8px}
+/* 공백 */
+.mx{display:grid;grid-template-columns:104px repeat(3,minmax(0,1fr));gap:4px}
+.mx>div{padding:12px;border-radius:4px;background:var(--soft)}.mx .h{background:none;font-weight:600;font-size:14px;padding:6px 8px;align-self:end}.mx .v{align-self:center}
+.mx strong{font-size:30px;line-height:1;display:block;margin-bottom:6px}.mx .none{background:var(--deep);color:#fff}.mx a{font-size:14px;margin-right:9px;display:inline-block;line-height:1.75}.mx a.pd{font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-size:14px;border-bottom:2px solid var(--ink)}th,td{padding:10px 12px 10px 0;vertical-align:top}td{border-bottom:1px solid var(--line)}
+/* 회로와 걸음 모형 */
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tool{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.tool button{min-height:44px;padding:6px 14px;border:1px solid var(--line2);border-radius:99px;background:none}.tool button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.tool label{margin:0;display:flex;align-items:center;gap:10px}.tool select{width:auto;min-width:150px;margin:0;min-height:44px;padding:6px 10px}
+.st{position:relative;background:var(--soft);border-radius:10px;overflow:hidden}.st canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}.st canvas:active{cursor:grabbing}.st canvas:focus-visible{outline-offset:-3px}
+.st.no3d::after{content:"이 기기에서는 3D를 표시할 수 없다. 아래의 글과 지도로 볼 수 있다.";position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center}
+.vw{position:absolute;z-index:2;top:10px;left:10px;display:flex;gap:6px}.vw button{min-height:40px;padding:4px 12px;border:1px solid var(--line2);border-radius:99px;background:var(--bg);font-size:14px}
+.br{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:28px;align-items:start}#stage{height:min(64vh,560px);min-height:420px}
+#leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#leads line{stroke:var(--line2);stroke-width:1}
+#tags span,#wtags span{position:absolute;top:0;left:0;white-space:nowrap;pointer-events:none;line-height:1.25;font-size:14px;font-weight:600;text-shadow:0 0 3px var(--soft),0 0 3px var(--soft),0 0 5px var(--soft)}#tags .eye{color:var(--eye)}#tags .gait{color:var(--gait)}#tags .da{color:var(--plum)}#tags .off{opacity:.28}
+#rsay h3{font-size:30px;line-height:1.15;margin-bottom:4px}.rt{border-top:1px solid var(--line);padding:12px 0}.rt h4{margin:0 0 6px;font-size:15px}.rt.eye h4{color:var(--eye)}.rt.gait h4{color:var(--gait)}
+.rt ol{margin:0 0 8px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 0;font-size:15px;font-weight:600}.rt li:not(:last-child)::after{content:"";display:inline-block;margin:0 8px 1px 7px;border:5px solid transparent;border-left:7px solid currentColor;border-right:0;opacity:.55}
+#rsay>.small{margin-bottom:12px}#rgo{display:flex;gap:8px;flex-wrap:wrap}
+.mwrap{margin-top:10px;overflow-x:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}.mwrap.wide{margin-inline:calc(-1*max(0px,min((100vw - 1240px)/2 - 28px,360px)))}
+#mnote{min-height:92px;padding-top:14px;max-width:60em}
+.master{font-family:var(--font);display:block;width:100%;height:auto;min-width:1700px}
+.master text{fill:var(--ink)}.master .hh{font-size:24px;font-weight:600}.master .hl{stroke:var(--ink);stroke-width:1.5}
+.master .gb{fill:var(--bg);stroke:var(--line2);stroke-width:1.3}.master .gt{font-size:20px;font-weight:600}
+.master .gene{cursor:pointer}.master .gene text{font-size:19px}.master .gene .c{fill:var(--card);stroke:var(--line2);stroke-width:1.3}
+.master .tP .c{fill:var(--ink);stroke:var(--ink)}.master .tP text{fill:var(--bg);font-weight:600}
+.master .tR .c{stroke:var(--ink);stroke-width:3.5}.master .tR text{font-weight:600}.master .tX .c{stroke:var(--ink2);stroke-width:1.8}.master .tD .c{stroke-dasharray:5 4;stroke:var(--ink2)}.master .tO .c{fill:var(--line);stroke:none}
+.master .ev{stroke-width:2}.master .ev.eye{stroke:var(--eye)}.master .ev.gait{stroke:var(--gait)}.master .ev>*{fill:var(--card)}.master .ev.eye.eA>*,.master .ev.eye .h{fill:var(--eye)}.master .ev.gait.eA>*,.master .ev.gait .h{fill:var(--gait)}
+.master .ev.eN{stroke:var(--line2);fill:none}.master .tP .ev:not(.eN)>*:first-child{stroke:var(--card)}
+.master .nd rect{fill:var(--card);stroke:var(--line2);stroke-width:1.6}.master .nd[role]{cursor:pointer}.master .nd text{text-anchor:middle}.master .nd .t{font-size:21px;font-weight:600}.master .nd .s{font-size:18px;fill:var(--ink2)}
+.master .nd.eye rect{stroke:var(--eye);stroke-width:2}.master .nd.gait rect{stroke:var(--gait);stroke-width:2}.master .nd.da rect{stroke:var(--plum);fill:var(--plum-bg);stroke-width:2}
+.master .fz.eye{fill:var(--eye-bg)}.master .fz.gait{fill:var(--gait-bg)}.master .fl{font-size:21px;font-weight:600}.master .fl.eye{fill:var(--eye)}.master .fl.gait{fill:var(--gait)}
+.master .edge path{fill:none}.master .halo{stroke:var(--bg);stroke-width:9}.master .ln{stroke:var(--ink2);stroke-width:2.6;stroke-linejoin:round}.master .eye .ln{stroke:var(--eye)}.master .gait .ln{stroke:var(--gait)}.master .da .ln{stroke:var(--plum)}
+.master .gC .ln{stroke-width:3.6}.master .gA .ln{stroke-dasharray:13 5}.master .gM .ln{stroke-dasharray:5 5}.master .gH .ln{stroke-dasharray:.1 7;stroke-linecap:round;stroke-width:3.6}
+.master .mk path{fill:var(--ink2)}.master .mk.eye path{fill:var(--eye)}.master .mk.gait path{fill:var(--gait)}.master .mk.da path{fill:var(--plum)}
+.master .pw{cursor:pointer}.master .pw rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.master .pw text{text-anchor:middle;font-size:18px;font-weight:600}
+.master .pw:hover rect,.master .pw.on rect{fill:var(--ink)}.master .pw:hover text,.master .pw.on text{fill:var(--bg)}
+.master .lg{font-size:18px}
+.master [role=button]:focus{outline:none}.master [role=button]:focus-visible>rect{stroke:var(--ink);stroke-width:5}
+.master .gene.on .c,.master .nd.on rect{stroke:var(--ink);stroke-width:4;stroke-dasharray:none}.master .tP.on .c{stroke:var(--plum)}
+.master.pick .edge[data-e]:not(.hit),.master.pick .nd:not(.hit):not(.on),.master.pick .mg:not(.hit)>.gb,.master.pick .pw:not(.hit):not(.on){opacity:.18}
+.master .gene.dim,.master.pick .gene.far{opacity:.3}
+.master .nd.nodata rect{stroke-dasharray:4 5;fill:none}
+
+
+.master .om rect{fill:var(--plum-bg);stroke:var(--plum);stroke-width:1.5}.master .om[role]{cursor:pointer}.master .om text{text-anchor:middle;font-size:18px;font-weight:600}.master .om:hover rect,.master .om.on rect{stroke-width:3.5}
+.master{--font:inherit;min-width:1500px}.master .edge[data-e],.master .nd{transition:opacity .25s}
+#wstage{height:min(60vh,520px);min-height:340px}#wtags .m{font-size:13px;color:var(--ink2);font-weight:400}#wtags .h{color:var(--wh)}#wtags .a{color:var(--wa)}#wtags .b{color:var(--wb)}#wtags .g{color:var(--wg)}
+#wsay{margin:16px 0 22px;max-width:52em}.wm{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 32px;margin-bottom:12px}.wm svg{display:block;width:100%;height:auto;margin-top:4px}.wm text{font-size:15px;fill:var(--ink2)}.wm .v{font-weight:700;font-size:17px;fill:var(--ink)}
+.wt{width:auto;min-width:min(560px,100%);margin-bottom:10px}.wt th,.wt td{padding-right:28px;font-variant-numeric:tabular-nums}.wt svg{vertical-align:-3px}
+#wown{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 24px;margin-bottom:14px}#wown[hidden],#wgenes[hidden]{display:none}#wown label{margin:0}#wown input{padding:0;min-height:36px;accent-color:var(--wb);border:0}#wown output{float:right}
+@media(max-width:899px){.br{grid-template-columns:minmax(0,1fr);gap:18px}#stage{height:min(58vh,440px);min-height:380px}.wm{grid-template-columns:1fr 1fr}#wown{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){#tags span{font-size:13px}#wstage{height:330px;min-height:0}.wm{gap:16px}.wm text{font-size:21px}.wm .v{font-size:24px}.wt{font-size:14px}.wt th,.wt td{padding-right:14px}}
+
+/* 논문 */
+.pf{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+#plist{list-style:none;padding:0;margin:0}#plist li{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 28px}#plist p{font-size:15px;margin-bottom:4px}
+.btn{min-height:46px;padding:8px 20px;border-radius:6px;border:1px solid var(--ink);background:none;font-weight:600}
+.defs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:0 0 28px}.defs dt{font-weight:700;font-size:17px}.defs dd{font-size:15px;color:var(--ink2)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px}.notes p{font-size:15px;color:var(--ink2);margin-top:4px}
+.end{background:var(--deep);color:#fff;--ink2:#cfc4ec}
+@media(max-width:899px){.ex{grid-template-columns:1fr;gap:20px}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-height:236px;column-gap:10px;border-bottom:1px solid var(--line)}#list button{grid-template-columns:1fr 46px;padding:5px 6px}.defs{grid-template-columns:1fr 1fr}
+.row{flex-direction:column}.lk{flex:none;grid-template-columns:28px 1fr;text-align:left;min-height:52px;gap:12px;align-items:center;padding:4px 20px}.lk i{border-top:0;border-left:4px solid var(--ink);height:44px;justify-self:center;width:0}.lk.gH i{border-left-style:dashed}.lk.gM i,.lk.gY i{border-left-style:dotted}.lk i::after{right:auto;left:-9px;top:auto;bottom:-6px;border:7px solid transparent;border-top-color:var(--ink);border-bottom:0}.nd{padding:12px}}
+@media(max-width:640px){.tier{grid-template-columns:1fr}.figs{grid-template-columns:1fr 1fr}.pair,.need,.cols,.notes,.pf{grid-template-columns:1fr}.pair{gap:10px}#plist li{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}.tile{font-size:13px;padding:6px}
+.mx{grid-template-columns:1fr}.mx .h{display:none}.mx>div::before{content:attr(data-l);display:block;font-size:14px;margin-bottom:4px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7em 1fr;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--ink2);font-size:14px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.bar i{transition:width .25s}}
+</style></head><body>
+<header class="band hero" id="map">
+<div class="name"><span>파킨슨병 유전자 근거 지도</span><span class="small">2026년 12월 문헌 기준, 전문가 검토 전</span></div>
+<h1>대표적인 파킨슨병 유전자 7개, 눈과 보행의 사람 근거는 적고 엇갈린다</h1>
+<p class="lead">안구운동과 보행은 파킨슨병의 biomarker 후보다. 그 변화가 유전자마다 어떻게 다른지, 사람에서 확인된 것이 얼마나 되는지 유전자 54개의 논문을 찾아 정리했다.</p>
+<p class="warn"><b>연구용 문헌 정리다.</b> 개인의 유전자 검사 결과를 해석하거나 진단과 치료를 정하는 데 쓸 수 없다. 검사 결과는 담당 의사나 유전상담사와 상의해야 한다.</p>
+<div class="sw"><button id="v0" aria-pressed="true">근거 등급</button><button id="v1" aria-pressed="false">기기로 측정한 연구만</button><span id="key"></span></div>
+<div id="tiers"></div>
+<div class="figs" id="figs"></div>
+</header>
+<nav aria-label="구역"><a href="#map">지도</a><a href="#genes">유전자별 근거</a><a href="#circuit">뇌 회로</a><a href="#walk">걸음 모형</a><a href="#links">기전 연결</a><a href="#gaps">연구 공백</a><a href="#papers">논문 180편</a><a href="#method">읽는 법</a></nav>
+<main>
+<section class="band" id="genes"><h2>유전자별 근거와 출처</h2>
+<div class="ex"><div>
+<label>유전자나 소견 검색<input id="q" type="search" placeholder="예: LRRK2, antisaccade, FOG" autocomplete="off"></label>
+<label>유전자 분류<select id="ft"></select></label>
+<div class="two"><label>눈 근거<select id="fe"></select></label><label>보행 근거<select id="fg"></select></label></div>
+<p class="small" id="cnt" role="status"></p><div id="list"></div></div>
+<article id="gd" tabindex="-1"></article></div></section>
+<section class="band" id="circuit" style="border-top:1px solid var(--line)"><h2>유전자를 고르면 뇌 회로에서 눈과 보행으로 가는 길이 켜진다</h2>
+<p class="lead">켜지는 길은 회로상 이어질 수 있는 경로이며, 그 유전자에서 전체가 입증된 것은 아니다. 같은 기전 묶음의 유전자는 같은 길이 켜진다. 뇌와 아래 Master Map이 함께 움직인다.</p>
+<div class="tool"><label>유전자<select id="cg"></select></label><button id="cre">처음부터 다시 켜기</button><button id="call">전체 회로</button></div>
+<div class="br"><div class="st" id="stage"><div class="vw" role="group" aria-label="뇌를 보는 방향"><button data-b="side">옆</button><button data-b="front">앞</button><button data-b="top">위</button></div><svg id="leads" aria-hidden="true"></svg><div id="tags" aria-hidden="true"></div></div>
+<div><div id="rsay" aria-live="polite"><p class="small">불러오는 중이다.</p></div><div id="rgo"></div></div></div>
+<h3 style="margin-top:32px">Master Map: 유전자 54개에서 지표까지</h3><p class="small">유전자를 누르면 위의 뇌와 함께 바뀐다. 화면보다 넓으면 좌우로 밀어 볼 수 있다. 화살표는 흥분, 끝이 납작한 선은 억제다.</p><div class="mwrap wide" tabindex="0" aria-label="Master Map, 좌우로 밀어 보기"><div id="msvg"></div></div>
+<div id="mnote" aria-live="polite"></div></section>
+<section class="band" id="walk" style="border-top:1px solid var(--line)"><h2>같은 환자도 약을 먹으면 보폭이 길어진다: 동작 자료로 걷는 3D 모형</h2>
+<p class="lead">공개된 동작분석 자료에서 계산한 집단 평균 걸음을 Blender로 만든 인체에 옮겼다. 파킨슨병 환자 26명과 건강 고령 39명의 자료다. 실제 걸음을 다시 재생한 것이며, 근육이나 신경의 힘을 계산하는 물리 시뮬레이션은 아니다.</p>
+<div class="tool" id="wsets" role="group" aria-label="비교할 집단"><button data-set="drug">약 복용 전후</button><button data-set="fog">FOG 유무</button><button data-set="gene">유전자 모형</button><button data-set="own">직접 조절</button></div>
+<div class="tool" id="wgenes" role="group" aria-label="유전자 모형" hidden></div>
+<div id="wown" hidden><label>Stride length <output>100%</output><input type="range" name="stride" min="40" max="140" value="100"></label><label>Cadence <output>100%</output><input type="range" name="cad" min="60" max="140" value="100"></label><label>Arm swing <output>100%</output><input type="range" name="arm" min="0" max="200" value="100"></label><label>Step width <output>100%</output><input type="range" name="width" min="50" max="250" value="100"></label></div>
+<div class="st" id="wstage"><div class="vw" id="wview" role="group" aria-label="걸음을 보는 방향"><button data-v="diag">비스듬히</button><button data-v="side">옆</button><button data-v="front">앞</button><button data-v="back">뒤</button></div><div id="wtags" aria-hidden="true"></div></div>
+<div class="tool" style="margin-top:12px"><button id="wplay">멈춤</button><button id="wslow" aria-pressed="false">느리게</button><button id="wmode">제자리에서 크게 보기</button></div>
+<p id="wsay" aria-live="polite"></p><div id="wmet"></div>
+<details class="all"><summary>걸음 모형을 만든 방법과 한계</summary><div class="in"><p>환자마다 여러 gait cycle을 평균한 뒤 집단에서 다시 평균했다. 팔 흔들림이 작은 쪽이 모두 오른쪽에 오도록 좌우를 맞췄다. 관절의 위치는 자료에서 왔고, 목과 머리의 방향, 손가락, 발가락이 굽는 정도는 자료에 없어 자연스럽게 정한 것이다. 환자 자료는 피부 위 표지를 잰 것이라 고관절, 무릎, 발목의 중심을 안쪽으로 옮겨 어림했다. 걸음마다 달라지는 시간은 측정한 stride-time CV에 맞춰 만든 난수다. 개인당 걸음 수가 적어 CV는 대략의 값이다.</p></div></details></section>
+
+<section class="band soft" id="links"><h2>유전자에서 눈과 보행까지, 이어진 선은 서로 다른 연구의 결과다</h2>
+<p class="lead">한 환자군에서 전체 경로를 확인한 연구는 찾지 못했다. 회로의 인과 근거는 대부분 원숭이와 마우스 실험이다. 화살표를 누르면 근거가 열린다. 실선은 확립·실험 인과, 긴 점선은 사람 연관, 짧은 점선은 소규모·상충이나 가설이다.</p>
+<div id="chains"></div><div id="lkd" aria-live="polite"></div>
+<details class="all" style="margin-top:18px"><summary>연결 27개 전체 보기</summary><div id="all"></div></details></section>
+<section class="band" id="gaps"><h2 id="gt"></h2>
+<p class="lead">가로는 보행, 세로는 눈의 근거 등급이다. 굵은 글씨는 전형 파킨슨병 유전자와 강한 위험인자다. “찾지 못함”은 검색에서 나오지 않았다는 뜻이며, 이상이 없다는 뜻이 아니다.</p>
+<div class="mx" id="mx"></div>
+<h3 style="margin:40px 0 6px">눈이나 보행 자료가 있는 데이터셋</h3>
+<p class="lead">조사한 자료 42개 가운데 눈, 보행, 유전 정보가 같은 사람에게 있는 것은 ONDRI 하나였다. 그러나 ONDRI에서도 단일유전자 변이가 추정되는 파킨슨병 환자는 3명뿐이라 유전자별 비교는 어렵다.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>자료</th><th>규모</th><th>눈</th><th>보행</th><th>같은 사람에게 있는 정보</th><th>받는 방법</th></tr></thead><tbody id="ds"></tbody></table></div></section>
+<section class="band" id="papers" style="border-top:1px solid var(--line)"><h2>인용한 논문 180편과 확인 수준</h2>
+<p class="lead" id="pl"></p>
+<div class="pf"><label>논문 검색<input id="pq" type="search" placeholder="저자, 유전자, 결과" autocomplete="off"></label><label>확인 수준<select id="pv"></select></label></div>
+<p class="small" id="pc" role="status" style="margin-bottom:10px"></p><ul id="plist"></ul><button class="btn" id="more">20편 더 보기</button></section>
+</main>
+<footer class="band end" id="method"><h2>읽는 법과 한계</h2>
+<dl class="defs" id="defs"></dl>
+<div class="notes">
+<div><h3>누가 정리했나</h3><p>AI(Claude)가 논문을 찾고 읽어 정리했다. 등급은 이 지도에서 정한 기준이며 ClinGen 같은 공인 분류가 아니다. 신경과나 유전학 전문가의 검토는 아직 거치지 않았다.</p></div>
+<div><h3>어디까지 찾았나</h3><p>2026년 12월에 PubMed와 웹에서 유전자마다 눈과 보행을 따로 검색했다. 체계적 문헌고찰의 절차를 따른 검색은 아니다. 보충자료는 읽지 않았다. RAB29, APOE, RIT2 같은 흔한 변이는 유전자 칸에서 뺐다.</p></div>
+<div><h3>비율을 읽을 때</h3><p>사례를 모은 연구의 비율은 보고된 비율이지 유병률이 아니다. “사람 연관” 등급에도 진찰이나 문진만으로 얻은 결과가 많아 측정 방법을 따로 표시했다. 측정 방법 분류는 논문의 설계 설명을 보고 정했다.</p></div>
+<div><h3>확인하지 못한 것</h3><p>13편은 원문을 자동으로 요약한 글로만 확인했으므로 인용하기 전에 숫자를 원문과 맞춰 봐야 한다. Conn 2022는 학회 초록만 있다. Zhang 2023(TH)은 철회 여부를 조회하지 못했다. 정정문이 있는 3편은 목록에 표시했다.</p></div>
+<div><h3>저작권</h3><p>논문의 그림이나 본문은 싣지 않았다. 결과는 새로 쓴 요약이고, 원문은 DOI로 연결했다. 환자의 비디오는 들어 있지 않다. 동작 자료는 집단 평균만 실었고 개인의 자료는 없다.</p></div>
+<div><h3>동작 자료와 3D의 출처</h3><p>파킨슨병: <a href="https://doi.org/10.3389/fnins.2023.992585">Shida 2023</a>(<a href="https://doi.org/10.6084/m9.figshare.14896881">자료</a>, CC BY 4.0, 평균을 내어 씀). 건강 고령: <a href="https://doi.org/10.1038/s41597-023-02767-y">Van Criekinge 2023</a>(<a href="https://doi.org/10.6084/m9.figshare.24192480">자료</a>, CC0) 가운데 55~75세 39명. 인체: MakeHuman(CC0)을 Blender에서 손질했다. 뇌: 심부핵은 <a href="https://doi.org/10.21942/uva.27291963.v2">MASSP 2.0</a>(CC BY 4.0, 표면으로 변환함), 피질은 fsaverage5(FreeSurfer Software License, 면을 줄여 변형함), brainstem은 Harvard-Oxford atlas(CC BY-SA 4.0, 표면으로 변환함)다. 이용 조건 전문은 <a href="THIRD_PARTY.txt">THIRD_PARTY.txt</a>에 있다. LC, FEF, 눈, 척수의 위치와 관이 지나는 길은 어림이다.</p></div>
+<div><h3>의료 정보가 아니다</h3><p>변이가 있어도 병이 생기지 않는 사람이 많고, 같은 유전자라도 변이마다 의미가 다르다. 이 지도의 결과를 개인에게 적용하지 말아야 한다.</p></div>
+</div></footer>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),on=(e,t,f)=>e.addEventListener(t,f);
+const GR={H:'사람 연관',M:'소규모·상충',N:'찾지 못함',C:'확립·실험 인과',Y:'가설'};
+const TI={P:['전형 파킨슨병','typical PD를 일으키는 유전자'],R:['강한 위험인자','위험을 크게 높이는 유전자'],X:['Atypical·복합형','parkinsonism에 다른 신경 징후가 겹침'],O:['다른 질환 유전자','ataxia, FTD 등이지만 parkinsonism으로 나타날 수 있음'],D:['재현 필요','보고 가족이 적거나 후속 연구가 엇갈림']};
+const LV={full:'원문 전체 읽음',part:'원문 방법·결과·한계 읽음',auto:'자동 요약만 확인, 숫자 대조 필요',abs:'학회 초록만 있음'};
+const INH={AD:'우성(AD)',AR:'열성(AR)',XL:'X-linked',risk:'위험인자','AR/AD':'열성 또는 우성','AD/risk':'우성 또는 위험인자'};
+const by=Object.fromEntries(GENES.map(g=>[g.s,g])),n=f=>GENES.filter(f).length,url=d=>'https://doi.org/'+encodeURI(d);
+const bars=(g,m)=>['eye','gait'].map((k,i)=>`<span class="bar"><i class="${i?'g':'e'} ${m?(g[k][3]?'H':'N'):g[k][0]}"></i></span>`).join('');
+const say=g=>`${g.s}. 눈 ${GR[g.eye[0]]}, 보행 ${GR[g.gait[0]]}`;
+const map=m=>{$('tiers').innerHTML=Object.entries(TI).map(([k,t])=>{const a=GENES.filter(g=>g.t==k);return `<div class="tier"><div><b>${t[0]} ${a.length}개</b><span class="d">${t[1]}</span></div><div class="tiles">${a.map(g=>`<a class="tile ${(m?!g.eye[3]&&!g.gait[3]:g.eye[0]=='N'&&g.gait[0]=='N')?'none':''}" href="#gene-${g.s}" aria-label="${say(g)}">${g.s}${bars(g,m)}</a>`).join('')}</div></div>`}).join('');
+$('key').textContent=m?'기기로 눈이나 보행을 잰 연구가 있는 경우만 막대를 채웠다. 근거 등급이 아니라 측정한 연구가 있는지를 나타낸다.':'위 파란 막대는 눈, 아래 주황 막대는 보행. 가득 차면 사람 연관, 짧으면 소규모·상충, 비면 찾지 못함.';
+$('v0').setAttribute('aria-pressed',!m);$('v1').setAttribute('aria-pressed',m)};
+on($('v0'),'click',()=>map(false));on($('v1'),'click',()=>map(true));map(false);
+$('figs').innerHTML=[[n(g=>g.eye[0]!='N'),'눈 자료가 있는 유전자. 기기로 잰 것은 '+n(g=>g.eye[3])+'개'],[n(g=>g.gait[0]!='N'),'보행 자료가 있는 유전자. 기기로 잰 것은 '+n(g=>g.gait[3])+'개'],[n(g=>g.eye[3]&&g.gait[3]),'눈과 보행을 모두 기기로 잰 유전자. 눈과 보행은 서로 다른 연구에서 쟀다'],[n(g=>g.eye[0]=='N'&&g.gait[0]=='N'),'눈도 보행도 찾지 못한 유전자']].map(a=>`<div><strong>${a[0]}</strong><span>${a[1]}</span></div>`).join('');
+// 유전자
+const opt=(a,all)=>`<option value="">${all}</option>`+a.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+$('ft').innerHTML=opt(Object.entries(TI).map(([k,t])=>[k,t[0]]),'전체');for(const i of['fe','fg'])$(i).innerHTML=opt(['H','M','N'].map(k=>[k,GR[k]]),'전체');
+const srcs=a=>a.length?`<ul class="src">${a.map(i=>{const p=PAPERS[i];return `<li><a href="${h(url(p.doi))}" target="_blank" rel="noopener">${h(p.n)}</a> <span class="lv ${p.lv}">${LV[p.lv]}</span></li>`}).join('')}</ul>`:'';
+// 3D와 지도가 함께 쓰는 것: 색 읽기, 화면 모드 바뀜, 끌어서 돌리기, 필요할 때 불러오기
+const probe=document.createElement('i');probe.style.display='none';document.body.append(probe);
+window.cssColor=v=>{probe.style.color=`var(${v})`;const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.fillStyle=getComputedStyle(probe).color;x.fillRect(0,0,1,1);const[r,g,b]=x.getImageData(0,0,1,1).data;return new THREE.Color().setRGB(r/255,g/255,b/255,THREE.SRGBColorSpace)};
+window.onTheme=f=>{new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});on(matchMedia('(prefers-color-scheme: dark)'),'change',f)};
+window.dragTurn=(c,f)=>{let p=null;on(c,'pointerdown',e=>{p=e;c.setPointerCapture(e.pointerId)});on(c,'pointermove',e=>{if(p&&p.pointerId==e.pointerId){f(e.clientX-p.clientX,e.clientY-p.clientY);p=e}});for(const t of['pointerup','pointercancel'])on(c,t,()=>{p=null});on(c,'keydown',e=>{const k={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,14],ArrowDown:[0,-14]}[e.key];if(k){e.preventDefault();f(...k)}})};
+const hasModel=window.hasModel=s=>['LRRK2','GBA1','PRKN','PINK1'].includes(s);
+const got={},js=u=>got[u]||(got[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete got[u];s.remove();no(Error(u))};document.head.append(s)}));
+const three=()=>js('three.min.js').catch(()=>{});
+const sync=()=>{$('cg').value=cur;if(window.CIRCUIT)CIRCUIT.pick(cur,by[cur])};
+const loadC=()=>three().then(()=>js('circuit.js')).then(()=>js('brain.js')).then(sync).catch(()=>{$('rsay').innerHTML='<p>회로 그림을 불러오지 못했다. 페이지를 새로 고쳐 보세요.</p>'});
+const loadW=()=>three().then(()=>js('walk.js')).catch(()=>{$('wsay').textContent='걸음 모형을 불러오지 못했다. 페이지를 새로 고쳐 보세요.'});
+for(const[i,f]of[['circuit',loadC],['walk',loadW]])new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();f()}},{rootMargin:'900px'}).observe($(i));
+window.pickGene=s=>{cur=s;history.replaceState(null,'','#gene-'+s);gene()};
+$('cg').innerHTML=Object.entries(TI).map(([k,t])=>`<optgroup label="${t[0]}">${GENES.filter(g=>g.t==k).map(g=>`<option>${g.s}</option>`).join('')}</optgroup>`).join('');
+on($('cg'),'change',e=>pickGene(e.target.value));on($('cre'),'click',sync);on($('call'),'click',()=>window.CIRCUIT&&CIRCUIT.all());
+on($('stage'),'click',e=>{const b=e.target.closest('[data-b]');if(b&&window.CIRCUIT)CIRCUIT.view(b.dataset.b)});
+on(document,'click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const k=b.dataset.go;if(k=='gene'){$('genes').scrollIntoView();return}if(k=='walk')loadW().then(()=>window.WALK&&WALK.gene(cur));else loadC().then(sync);$(k).scrollIntoView()});
+
+let cur='LRRK2';
+const ev=(g,k)=>{const e=g[k],i=k=='gait',ex=g.s=='SLC30A10'&&i?'<ul class="src"><li><a href="https://pubmed.ncbi.nlm.nih.gov/22934317/" target="_blank" rel="noopener">GeneReviews</a> <span class="lv">확인 수준 기록 없음</span></li></ul>':'';return `<section class="ev ${i?'g':'e'}"><h4>${i?'보행':'눈'}</h4><span class="gr">${GR[e[0]]}</span>${e[0]=='N'?'':`<span class="how">${e[3]?'기기로 측정한 연구 있음':'진찰, 문진 또는 증례 기술'}</span>`}<p>${h(e[1])}</p>${srcs(e[2])}${ex}</section>`};
+const gene=()=>{const g=by[cur],all=PAPERS.flatMap((p,i)=>p.g.split(', ').includes(g.s)?[i]:[]);$('gd').innerHTML=`<div class="gh"><h3>${g.s}</h3><span>${h([g.a,g.inh=='risk'?'':INH[g.inh]||g.inh,TI[g.t][0]].filter(Boolean).join(', '))}</span></div>
+<div class="pair">${ev(g,'eye')}${ev(g,'gait')}</div>
+<div class="blk"><h4>종합하면</h4><p>${h(g.sum)}</p></div>
+<p class="jump"><button class="btn" data-go="circuit">뇌 회로에서 길 보기</button>${hasModel(g.s)?`<button class="btn" data-go="walk">${g.s} 걸음 모형 보기</button>`:''}</p>
+<div class="need"><div><h4>아직 찾지 못한 것</h4><p>${h(g.gap)}</p></div><div><h4>다음에 필요한 연구</h4><p>${h(g.next)}</p></div></div>
+<div class="cols"><div class="blk"><h4>기전: ${h(g.grp)}</h4><p>${h(g.mech)}</p></div><div class="blk"><h4>임상 양상</h4><p>${h(g.ph)}</p></div></div>
+${g.src.length?`<details class="blk"><summary>유전자와 기전의 출처 ${g.src.length}편</summary>${srcs(g.src)}</details>`:''}
+${all.length?`<details class="blk"><summary>이 유전자와 연결된 논문 모두 ${all.length}편</summary>${srcs(all)}</details>`:''}
+${g.om.length?`<details class="blk"><summary>Omics·PTM 자료</summary>${g.om.map(o=>`<p style="margin-bottom:10px"><b>${h(o[0])}</b> (${h(o[1])})<br>${h(o[2])}</p>`).join('')}${srcs(g.osrc)}</details>`:''}`;
+for(const b of $('list').children)b.setAttribute('aria-pressed',b.dataset.s==cur);sync()};
+const list=()=>{const q=$('q').value.trim().toLowerCase(),a=GENES.filter(g=>(!q||[g.s,g.a,g.grp,g.mech,g.ph,g.eye[1],g.gait[1],g.sum].join(' ').toLowerCase().includes(q))&&(!$('ft').value||g.t==$('ft').value)&&(!$('fe').value||g.eye[0]==$('fe').value)&&(!$('fg').value||g.gait[0]==$('fg').value));
+$('cnt').textContent=a.length?`${a.length}개 유전자`:'맞는 유전자가 없다. 검색어나 조건을 줄여 보세요.';
+$('list').innerHTML=a.map(g=>`<button data-s="${g.s}" aria-pressed="${g.s==cur}" aria-label="${say(g)}">${g.s}<span>${bars(g)}</span></button>`).join('')};
+for(const i of['q','ft','fe','fg'])on($(i),'input',list);
+const narrow=()=>matchMedia('(max-width:899px)').matches;
+on($('list'),'click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.s;history.replaceState(null,'','#gene-'+cur);gene();if(narrow())$('gd').scrollIntoView()});
+const route=()=>{const s=decodeURIComponent(location.hash).replace('#gene-','');if(by[s]){cur=s;for(const i of['q','ft','fe','fg'])$(i).value='';list();gene();const b=$('list').querySelector('[aria-pressed=true]');if(b)$('list').scrollTop=b.offsetTop-$('list').offsetTop-90;$('gd').scrollIntoView();$('gd').focus({preventScroll:true})}};
+list();gene();on(window,'hashchange',route);
+// 같은 유전자를 다시 눌러도 이동하도록 한다
+on(document,'click',e=>{const a=e.target.closest('a[href^="#gene-"]');if(a&&a.hash==location.hash){e.preventDefault();route()}});
+// 연결
+const LK=Object.fromEntries(LINKS.map(l=>[l.id,l]));
+const CH=[['유전자에서 세포 소실까지(GBA1의 예)','GBA1 변이',1,'GCase 감소',5,'α-synuclein 축적',8,'SNc dopamine 세포 소실'],['눈: saccade가 작고 늦어지는 길','SNc dopamine 세포 소실',12,'Caudate dopamine 결핍',14,'Saccade 회로 이상(SC 억제 과다)',20,'Hypometria, latency 증가'],['눈: antisaccade가 늦고 틀리는 길','Caudate dopamine 결핍',13,'Frontal 조절 약화',18,'Executive dysfunction',19,'Antisaccade 지연·오류'],['보행: 느리고 보폭이 짧아지는 길','Putamen dopamine 결핍',15,'STN·GPi overactivity',21,'Bradykinesia, rigidity',22,'속도·stride length 감소'],['보행: 불안정하고 멈추는 길','Basal ganglia 출력 증가',17,'MLR 억제',23,'Postural instability, FOG',24,'Gait variability 증가']];
+$('chains').innerHTML=CH.map(c=>`<div class="chain"><h3>${c[0]}</h3><div class="row">${c.slice(1).map(x=>typeof x=='number'?`<button class="lk g${LK[x].g}" data-l="${x}" aria-pressed="false" aria-label="${x}번 연결, ${GR[LK[x].g]}"><i></i><span>${GR[LK[x].g]}</span></button>`:`<div class="nd">${x}</div>`).join('')}</div></div>`).join('');
+const link=i=>{const l=LK[i];$('lkd').innerHTML=`<h3>${l.id}. ${h(l.t)}</h3><p class="small">${GR[l.g]}, ${h(l.e)}</p><p>${h(l.f)}</p>${srcs(l.src)}`;for(const b of $('chains').querySelectorAll('.lk'))b.setAttribute('aria-pressed',b.dataset.l==i)};
+on($('chains'),'click',e=>{const b=e.target.closest('.lk');if(b){link(b.dataset.l);b.closest('.chain').after($('lkd'))}});link(14);$('chains').children[1].after($('lkd'));
+$('all').innerHTML=LINKS.map(l=>`<details><summary><b>${l.id}</b>${h(l.t)}<em>${GR[l.g]}</em></summary><div class="in"><p class="small">${h(l.e)}</p><p>${h(l.f)}</p>${srcs(l.src)}</div></details>`).join('');
+// 공백
+const nn=GENES.filter(g=>g.eye[0]=='N'&&g.gait[0]=='N');
+$('gt').textContent=`유전자 ${nn.length}개는 눈도 보행도 비어 있고, ${nn.filter(g=>'PR'.includes(g.t)).map(g=>g.s).join(', ')}도 여기에 든다`;
+const O=['H','M','N'];$('mx').innerHTML='<div class="h"></div>'+O.map(k=>`<div class="h">보행 ${GR[k]}</div>`).join('')+O.map(e=>`<div class="h v">눈 ${GR[e]}</div>`+O.map(w=>{const a=GENES.filter(g=>g.eye[0]==e&&g.gait[0]==w);return `<div class="${e+w=='NN'?'none':''}" data-l="눈 ${GR[e]}, 보행 ${GR[w]}"><strong>${a.length}</strong>${a.map(g=>`<a class="${'PR'.includes(g.t)?'pd':''}" href="#gene-${g.s}">${g.s}</a>`).join(' ')}</div>`}).join('')).join('');
+const dl=['자료','규모','눈','보행','같은 사람','받는 방법'];$('ds').innerHTML=DATASETS.map(d=>`<tr>${[`<a href="${h(d.u)}" target="_blank" rel="noopener">${h(d.n)}</a>`,h(d.size),h(d.eye),h(d.gait),h(d.same),h(d.acc)].map((x,i)=>`<td data-l="${dl[i]}"><span>${x}</span></td>`).join('')}</tr>`).join('');
+// 논문
+const c=k=>PAPERS.filter(p=>p.lv==k).length;$('pl').textContent=`원문 전체를 읽은 것이 ${c('full')}편, 방법·결과·한계를 골라 읽은 것이 ${c('part')}편, 자동 요약으로만 확인한 것이 ${c('auto')}편, 학회 초록만 있는 것이 ${c('abs')}편이다.`;
+$('pv').innerHTML=opt(Object.entries(LV),'전체');let show=20;
+const pap=()=>{const q=$('pq').value.trim().toLowerCase(),a=PAPERS.filter(p=>(!q||[p.n,p.g,p.s,p.d,p.r,p.lim,p.doi].join(' ').toLowerCase().includes(q))&&(!$('pv').value||p.lv==$('pv').value));
+$('pc').textContent=a.length?`${a.length}편 중 ${Math.min(show,a.length)}편 표시`:'맞는 논문이 없다. 검색어를 줄여 보세요.';$('more').hidden=a.length<=show;
+$('plist').innerHTML=a.slice(0,show).map(p=>`<li><div><h3><a href="${h(url(p.doi))}" target="_blank" rel="noopener">${h(p.n)}</a></h3><span class="lv ${p.lv}">${LV[p.lv]}</span><p class="small">${h(p.g)}</p>${p.c?`<p class="small"><b>${p.c=='조회 안 됨'?'철회 여부 조회 안 됨':h(p.c)}</b></p>`:''}</div><div>${[['결과',p.r],['표본',p.s],['설계',p.d],['한계',p.lim]].filter(x=>x[1]).map(x=>`<p><b>${x[0]}</b> ${h(x[1])}</p>`).join('')}</div></li>`).join('')};
+for(const i of['pq','pv'])on($(i),'input',()=>{show=20;pap()});on($('more'),'click',()=>{show+=20;pap()});pap();
+$('defs').innerHTML=[['확립·실험 인과','유전학이나 개입 실험으로 원인 관계를 보인 것. 동물과 세포 실험을 포함한다.'],['사람 연관','사람 여러 명에서 관찰한 연관. 원인이라는 뜻은 아니다.'],['소규모·상충','환자가 적거나 증례 수준이거나, 연구끼리 결과가 엇갈린 것.'],['찾지 못함','검색했으나 나오지 않은 것. 이상이 없다는 증거가 아니다.']].map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('');
+route();
+}</script></body></html>

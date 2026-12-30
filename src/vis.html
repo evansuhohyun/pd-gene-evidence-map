@@ -1,0 +1,16 @@
+<section class="band" id="circuit" style="border-top:1px solid var(--line)"><h2>유전자를 고르면 뇌 회로에서 눈과 보행으로 가는 길이 켜진다</h2>
+<p class="lead">켜지는 길은 회로상 이어질 수 있는 경로이며, 그 유전자에서 전체가 입증된 것은 아니다. 같은 기전 묶음의 유전자는 같은 길이 켜진다. 뇌와 아래 Master Map이 함께 움직인다.</p>
+<div class="tool"><label>유전자<select id="cg"></select></label><button id="cre">처음부터 다시 켜기</button><button id="call">전체 회로</button></div>
+<div class="br"><div class="st" id="stage"><div class="vw" role="group" aria-label="뇌를 보는 방향"><button data-b="side">옆</button><button data-b="front">앞</button><button data-b="top">위</button></div><svg id="leads" aria-hidden="true"></svg><div id="tags" aria-hidden="true"></div></div>
+<div><div id="rsay" aria-live="polite"><p class="small">불러오는 중이다.</p></div><div id="rgo"></div></div></div>
+<h3 style="margin-top:32px">Master Map: 유전자 54개에서 지표까지</h3><p class="small">유전자를 누르면 위의 뇌와 함께 바뀐다. 화면보다 넓으면 좌우로 밀어 볼 수 있다. 화살표는 흥분, 끝이 납작한 선은 억제다.</p><div class="mwrap wide" tabindex="0" aria-label="Master Map, 좌우로 밀어 보기"><div id="msvg"></div></div>
+<div id="mnote" aria-live="polite"></div></section>
+<section class="band" id="walk" style="border-top:1px solid var(--line)"><h2>같은 환자도 약을 먹으면 보폭이 길어진다: 동작 자료로 걷는 3D 모형</h2>
+<p class="lead">공개된 동작분석 자료에서 계산한 집단 평균 걸음을 Blender로 만든 인체에 옮겼다. 파킨슨병 환자 26명과 건강 고령 39명의 자료다. 실제 걸음을 다시 재생한 것이며, 근육이나 신경의 힘을 계산하는 물리 시뮬레이션은 아니다.</p>
+<div class="tool" id="wsets" role="group" aria-label="비교할 집단"><button data-set="drug">약 복용 전후</button><button data-set="fog">FOG 유무</button><button data-set="gene">유전자 모형</button><button data-set="own">직접 조절</button></div>
+<div class="tool" id="wgenes" role="group" aria-label="유전자 모형" hidden></div>
+<div id="wown" hidden><label>Stride length <output>100%</output><input type="range" name="stride" min="40" max="140" value="100"></label><label>Cadence <output>100%</output><input type="range" name="cad" min="60" max="140" value="100"></label><label>Arm swing <output>100%</output><input type="range" name="arm" min="0" max="200" value="100"></label><label>Step width <output>100%</output><input type="range" name="width" min="50" max="250" value="100"></label></div>
+<div class="st" id="wstage"><div class="vw" id="wview" role="group" aria-label="걸음을 보는 방향"><button data-v="diag">비스듬히</button><button data-v="side">옆</button><button data-v="front">앞</button><button data-v="back">뒤</button></div><div id="wtags" aria-hidden="true"></div></div>
+<div class="tool" style="margin-top:12px"><button id="wplay">멈춤</button><button id="wslow" aria-pressed="false">느리게</button><button id="wmode">제자리에서 크게 보기</button></div>
+<p id="wsay" aria-live="polite"></p><div id="wmet"></div>
+<details class="all"><summary>걸음 모형을 만든 방법과 한계</summary><div class="in"><p>환자마다 여러 gait cycle을 평균한 뒤 집단에서 다시 평균했다. 팔 흔들림이 작은 쪽이 모두 오른쪽에 오도록 좌우를 맞췄다. 관절의 위치는 자료에서 왔고, 목과 머리의 방향, 손가락, 발가락이 굽는 정도는 자료에 없어 자연스럽게 정한 것이다. 환자 자료는 피부 위 표지를 잰 것이라 고관절, 무릎, 발목의 중심을 안쪽으로 옮겨 어림했다. 걸음마다 달라지는 시간은 측정한 stride-time CV에 맞춰 만든 난수다. 개인당 걸음 수가 적어 CV는 대략의 값이다.</p></div></details></section>
