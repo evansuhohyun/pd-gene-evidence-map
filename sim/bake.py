@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 # 집단별 평균 걸음을 action으로 구운 .blend와 .glb
 import bpy,json,numpy as np
 from mathutils import Matrix,Vector

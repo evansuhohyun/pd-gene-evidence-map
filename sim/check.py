@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 import bpy,json,math,sys,numpy as np
 from mathutils import Matrix
 bpy.ops.wm.open_mainfile(filepath='/home/user/sim/body0.blend');S=bpy.context.scene

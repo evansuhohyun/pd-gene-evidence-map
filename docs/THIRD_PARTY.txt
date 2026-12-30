@@ -111,7 +111,7 @@ available to others on an open source basis.
 2. circuit.js 안의 brainstem 표면
    Harvard-Oxford subcortical atlas (Harvard Center for Morphometric Analysis; distributed with FSL).
    License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
-   Changed: converted to a smoothed, simplified surface. This surface is shared under the same license, CC BY-SA 4.0.
+   Changed: converted to a smoothed, simplified surface. This surface (the brainstem mesh in circuit.js and src/mesh.json) is shared under the same license, CC BY-SA 4.0. The other parts of this repository are separate works and are not under CC BY-SA.
 
 3. circuit.js 안의 심부핵 표면
    MASSP 2.0 (Bazin et al.), https://doi.org/10.21942/uva.27291963.v2
@@ -120,7 +120,7 @@ available to others on an open source basis.
 
 4. walk.js 안의 파킨슨병 걸음 (집단 평균만)
    Shida et al. 2023, https://doi.org/10.3389/fnins.2023.992585 ; data https://doi.org/10.6084/m9.figshare.14896881
-   The figshare record has no license field. The CARE-PD README lists this data set (BMCLab) as CC BY 4.0. This notice relies on that listing; the authors have not been asked directly.
+   The license field of the figshare record is empty in all four versions. The article is CC BY. figshare states CC0 as its default for datasets (https://info.figshare.com/user-guide/figshare-policies/). The CARE-PD README lists this data set (BMCLab) as CC BY 4.0. This notice relies on that listing; the authors have not been asked directly.
    Changed: group averages computed from the recordings.
 
 5. walk.js 안의 건강 고령 걸음 (집단 평균만)

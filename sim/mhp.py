@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 import gzip,struct,json,numpy as np
 D='/home/user/sim/np/ara3d-data/package/assets/'
 def load(f):

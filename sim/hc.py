@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 import sys,re,json,zipfile,tempfile,os,pickle,collections,warnings
 import numpy as np, ezc3d
 warnings.filterwarnings('ignore')

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 # MakeHuman(CC0) 인체에 T셔츠·바지를 입히고 20개 뼈대로 묶는다 → body.blend, body.bin(웹용)
 import sys;sys.path.insert(0,'/home/user/sim')
 from body import *

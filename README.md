@@ -9,6 +9,11 @@
 - `sim/`: 걸음 계산과 Blender 스크립트, `pd_gait_walker.blend`와 `.glb`(집단 5개의 걸음).
 - `docs/THIRD_PARTY.txt`: 외부 자료의 출처와 이용 조건.
 
+## 이용 조건
+- 외부 자료는 `docs/THIRD_PARTY.txt`의 조건을 따른다. CC BY-SA 4.0은 brainstem 표면에만 적용된다.
+- `sim/`의 Python 스크립트는 Blender Python API를 쓰므로 GPL-3.0-or-later로 둔다(`sim/LICENSE`). `.blend`와 `.glb` 파일에는 적용되지 않는다.
+- 글, 근거 정리, 나머지 코드의 라이선스는 아직 정하지 않았다. 정하기 전에는 저작권자가 권리를 가진다.
+
 ## 남은 일
 - Shida 2023 동작 자료의 figshare 기록에는 라이선스 표시가 없다. CARE-PD README에 적힌 CC BY 4.0을 근거로 집단 평균만 실었으며, 저자에게 직접 확인하지는 않았다.
 - 근거 등급의 전문가 검토와 작성자 표기를 정한다.
